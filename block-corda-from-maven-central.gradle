@@ -1,0 +1,25 @@
+/*
+ * Applied from every sample's settings.gradle.
+ *
+ * Stops Gradle fetching any Corda artifact from Maven Central, so that they all come from R3's own
+ * repository at https://download.corda.net/maven. Corda releases up to 4.14 (and some of the CorDapp
+ * SDKs used here) are also on Maven Central, so without this Gradle would take them from there.
+ */
+def cordaGroups = [
+    /net\.corda(\..+)?/,     // Corda, its Gradle plugins, the Business Networks extension
+    /com\.r3(\..+)?/,        // Tokens SDK, Accounts, Confidential Identities, Reissuance and other R3 libraries
+    /co\.paralleluniverse/,  // R3's builds of Quasar and Capsule
+]
+def mavenCentralHosts = ['repo.maven.apache.org', 'repo1.maven.org']
+
+gradle.allprojects { project ->
+    [project.buildscript.repositories, project.repositories].each { repositories ->
+        repositories.withType(MavenArtifactRepository).configureEach { repository ->
+            if (repository.url?.host in mavenCentralHosts) {
+                repository.content { content ->
+                    cordaGroups.each { content.excludeGroupByRegex(it) }
+                }
+            }
+        }
+    }
+}

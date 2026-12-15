@@ -1,2 +1,4 @@
+apply from: "${settingsDir}/../../block-corda-from-maven-central.gradle"
+
 include 'workflows'
 include 'contracts'
