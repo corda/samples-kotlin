@@ -44,7 +44,7 @@ class UpdateRecordPlayerFlow(private val stateId: UniqueIdentifier, private val 
                 throw IllegalArgumentException("Invalid needle state given.")
             }
         }
-        if (ourIdentity === input.dealer) {
+        if (ourIdentity != input.dealer) {
             throw IllegalArgumentException("Only the dealer that sold this record player can service it!")
         }
         // Obtain a reference from a notary we wish to use.

@@ -47,7 +47,8 @@ dependencies {
     // Corda dependencies.
     cordaProvided "$corda_core_release_group:corda-core:$corda_core_release_version"
     cordaProvided "$corda_release_group:corda:$corda_release_version"
-    cordaProvided "com.r3.corda.lib.contracts:contract-sdk:1.0-SNAPSHOT"
+    // Must match the contract-sdk version in contracts/build.gradle.
+    cordaProvided "com.r3.corda.lib.contracts:contract-sdk:0.9-SNAPSHOT"
     testImplementation "$corda_release_group:corda-node-driver:$corda_release_version"
     testImplementation "$corda_core_release_group:corda-core-test-utils:$corda_core_release_version"
 
